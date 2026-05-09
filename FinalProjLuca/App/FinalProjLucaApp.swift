@@ -1,11 +1,5 @@
-//
-//  FinalProjLucaApp.swift
-//  FinalProjLuca
-//
-//  Created by Luca Thomas Jungkeit on 5/9/26.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
 struct FinalProjLucaApp: App {
@@ -13,5 +7,6 @@ struct FinalProjLucaApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [Contact.self, CheckIn.self]) //gets teh data
     }
 }
