@@ -42,6 +42,15 @@ struct WeatherView: View {
 
                 } else if let weather = viewModel.weather {
                     Spacer()
+
+                    // Location indicator
+                    Label(
+                        viewModel.locationService.currentLocation != nil ? "Using Your Location" : "Using Default Location",
+                        systemImage: viewModel.locationService.currentLocation != nil ? "location.fill" : "location.slash"
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
                     VStack(spacing: 8) {
                         Text("\(Int(weather.current.temperature2m))°F")
                             .font(.system(size: 64, weight: .thin))
@@ -51,7 +60,6 @@ struct WeatherView: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    // Detail cards
                     HStack(spacing: 16) {
                         WeatherDetailCard(
                             icon: "humidity.fill",
@@ -77,14 +85,15 @@ struct WeatherView: View {
             }
             .navigationTitle("Local Weather")
             .task {
-                // Automatically fetch when the view appears
+                // Request location first, then load weather
+                viewModel.locationService.requestLocation()
                 await viewModel.loadWeather()
             }
         }
     }
 }
 
-// MARK: - Detail Card Subview
+
 struct WeatherDetailCard: View {
     let icon: String
     let label: String

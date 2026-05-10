@@ -1,11 +1,18 @@
+//
+//  LocationService.swift
+//  FinalProjLuca
+//
+//  Created by Luca Thomas Jungkeit on 5/9/26.
+//
+
+
 import Foundation
 import CoreLocation
 
-/// Manages location permission and fetches the device's current coordinates.
+// Manages location permission and fetches the device's current coordinates.
 @Observable
 class LocationService: NSObject, CLLocationManagerDelegate {
 
-    // MARK: - State
     var currentLocation: CLLocation? = nil
     var authorizationStatus: CLAuthorizationStatus = .notDetermined
     var errorMessage: String? = nil
@@ -17,8 +24,6 @@ class LocationService: NSObject, CLLocationManagerDelegate {
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyKilometer // weather doesn't need precision
     }
-
-    // MARK: - Intent
 
     func requestLocation() {
         switch manager.authorizationStatus {
@@ -32,8 +37,6 @@ class LocationService: NSObject, CLLocationManagerDelegate {
             break
         }
     }
-
-    // MARK: - CLLocationManagerDelegate
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         currentLocation = locations.last

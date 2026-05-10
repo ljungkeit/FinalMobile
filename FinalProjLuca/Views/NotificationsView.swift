@@ -1,3 +1,11 @@
+//
+//  NotificationsView.swift
+//  FinalProjLuca
+//
+//  Created by Luca Thomas Jungkeit on 5/9/26.
+//
+
+
 import SwiftUI
 
 struct NotificationsView: View {

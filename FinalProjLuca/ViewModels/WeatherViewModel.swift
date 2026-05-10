@@ -1,38 +1,29 @@
-//
-//  WeatherViewModel.swift
-//  FinalProjLuca
-//
-//  Created by Luca Thomas Jungkeit on 5/9/26.
-//
-
-
 import Foundation
-
-// Drives the Weather view
+import CoreLocation
 @Observable
 class WeatherViewModel {
 
-    // MARK: - State
     var weather: WeatherResponse? = nil
     var isLoading = false
     var errorMessage: String? = nil
 
-    // Blacksburg, VA — will be replaced with real location in Step 8
-    private let latitude = 37.2296
-    private let longitude = -80.4139
+    // Fallback coordinates — Blacksburg, VA
+    private let defaultLatitude = 37.2296
+    private let defaultLongitude = -80.4139
 
     private let service = WeatherService()
+    let locationService = LocationService()
 
-    // Fetches weather and updates state. Safe to call from a SwiftUI task.
     func loadWeather() async {
         isLoading = true
         errorMessage = nil
 
+        // Use real location if available, otherwise fall back to default
+        let latitude = locationService.currentLocation?.coordinate.latitude ?? defaultLatitude
+        let longitude = locationService.currentLocation?.coordinate.longitude ?? defaultLongitude
+
         do {
-            weather = try await service.fetchWeather(
-                latitude: latitude,
-                longitude: longitude
-            )
+            weather = try await service.fetchWeather(latitude: latitude, longitude: longitude)
         } catch {
             errorMessage = error.localizedDescription
             weather = nil
@@ -40,7 +31,8 @@ class WeatherViewModel {
 
         isLoading = false
     }
-    // description based on WMO weather code
+
+    // different weather type by code
     func weatherDescription(for code: Int) -> String {
         switch code {
         case 0:          return "Clear Sky"

@@ -1,12 +1,20 @@
+//
+//  NotificationService.swift
+//  FinalProjLuca
+//
+//  Created by Luca Thomas Jungkeit on 5/9/26.
+//
+
+
 import Foundation
 import UserNotifications
 
-/// Handles scheduling and cancelling local notifications.
+// Handles scheduling and cancelling local notifications.
 class NotificationService {
 
     static let checkInReminderID = "checkin.reminder"
 
-    /// Schedules a daily repeating notification at the given hour and minute.
+    // Schedules a daily repeating notification at the given hour and minute.
     func scheduleDailyReminder(hour: Int, minute: Int, message: String) {
         // Remove any existing reminder first
         cancelReminder()
@@ -38,14 +46,14 @@ class NotificationService {
         }
     }
 
-    /// Cancels the daily check-in reminder if one is scheduled.
+    // Cancels the daily checkin reminder if one is scheduled.
     func cancelReminder() {
         UNUserNotificationCenter.current().removePendingNotificationRequests(
             withIdentifiers: [NotificationService.checkInReminderID]
         )
     }
 
-    /// Checks whether a reminder is currently scheduled.
+    // Checks whether a reminder is currently scheduled.
     func isReminderScheduled() async -> Bool {
         let pending = await UNUserNotificationCenter.current().pendingNotificationRequests()
         return pending.contains { $0.identifier == NotificationService.checkInReminderID }

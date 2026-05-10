@@ -1,9 +1,15 @@
+//
+//  NotificationsViewModel.swift
+//  FinalProjLuca
+//
+//  Created by Luca Thomas Jungkeit on 5/9/26.
+//
+
 import Foundation
 
 @Observable
 class NotificationsViewModel {
 
-    // MARK: - State
     var reminderEnabled = false
     var selectedTime = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: .now) ?? .now
     var reminderMessage = "Don't forget to check in and let your family know you're safe."
@@ -11,14 +17,12 @@ class NotificationsViewModel {
 
     private let service = NotificationService()
 
-    // MARK: - Intent
-
-    /// Called when the view appears — syncs toggle with actual scheduled state
+    // Called when the view appears — syncs toggle with actual scheduled state
     func syncState() async {
         reminderEnabled = await service.isReminderScheduled()
     }
 
-    /// Schedules or cancels the reminder based on toggle state
+    // Schedules or cancels the reminder based on toggle state
     func toggleReminder() {
         if reminderEnabled {
             let components = Calendar.current.dateComponents([.hour, .minute], from: selectedTime)
@@ -32,13 +36,11 @@ class NotificationsViewModel {
         }
     }
 
-    /// Call this when the user changes the time while reminder is already on
+    // when user changes the time while reminder is already on
     func updateReminderTime() {
         guard reminderEnabled else { return }
         toggleReminder()
     }
-
-    // MARK: - Helpers
 
     func formattedTime(_ date: Date) -> String {
         let formatter = DateFormatter()

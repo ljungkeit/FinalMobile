@@ -18,7 +18,7 @@ struct ContentView: View {
                     Label("Weather", systemImage: "cloud.sun.fill")
                 }
 
-            Text("Notifications placeholder")
+            NotificationsView()
                 .tabItem {
                     Label("Alerts", systemImage: "bell.fill")
                 }

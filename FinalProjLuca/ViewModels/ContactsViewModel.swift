@@ -24,7 +24,7 @@ class ContactsViewModel {
     var draftRelationship = ""
     var draftNotes = ""
 
-    // user taps "Add Contact"
+    // user taps Add Contact
     func startAddingContact() {
         contactToEdit = nil
         clearDraft()

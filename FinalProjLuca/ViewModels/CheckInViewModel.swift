@@ -37,7 +37,7 @@ class CheckInViewModel {
         draftMessage = ""
     }
 
-    // Clears the most recent check-in 
+    // Clears the most recent check in 
     func clearCheckIn(_ checkIn: CheckIn, context: ModelContext) {
         context.delete(checkIn)
     }
